@@ -34,7 +34,7 @@ jobs:
       - name: Build
         env:
           VITE_BASE: /Wykenwi-Chemane/
-        run: pnpm build
+        run: pnpm exec vite build
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
