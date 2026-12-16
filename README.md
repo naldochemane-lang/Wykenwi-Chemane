@@ -25,3 +25,7 @@ pnpm smoke
 ```
 
 O smoke test inicia o build de produção em Chromium, usa um viewport de 360 px, valida a troca para inglês e o nível Desafio, e guarda capturas em `shots/` para o menu, definições, jogo, erro e acerto.
+
+## Publicação
+
+O jogo publicado está em [naldochemane-lang.github.io/Wykenwi-Chemane](https://naldochemane-lang.github.io/Wykenwi-Chemane/). O workflow de GitHub Pages constrói a aplicação com o base path `/Wykenwi-Chemane/` e publica a pasta `dist` após cada alteração em `main`.
