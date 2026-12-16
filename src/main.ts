@@ -1,18 +1,28 @@
 import './styles/main.css'
 
-type Round = { letter: string; word: string; emoji: string; alt: string; options: string[] }
+type Locale = 'pt' | 'en' | 'es'
+type Difficulty = 'easy' | 'normal' | 'challenge'
+type Round = { letter: string; words: Record<Locale, string>; emoji: string; alts: Record<Locale, string>; options: string[] }
 type Settings = { sound: boolean; animations: boolean }
 
 const rounds: Round[] = [
-  { letter: 'N', word: 'nuvem', emoji: '☁️', alt: 'uma nuvem', options: ['N', 'P', 'T'] },
-  { letter: 'S', word: 'sapo', emoji: '🐸', alt: 'um sapo', options: ['S', 'M', 'T'] },
-  { letter: 'B', word: 'bola', emoji: '⚽', alt: 'uma bola', options: ['B', 'G', 'T'] },
-  { letter: 'L', word: 'lua', emoji: '🌙', alt: 'a lua', options: ['L', 'F', 'S'] },
-  { letter: 'C', word: 'casa', emoji: '🏠', alt: 'uma casa', options: ['C', 'M', 'P'] },
+  { letter: 'N', words: { pt: 'nuvem', en: 'cloud', es: 'nube' }, emoji: '☁️', alts: { pt: 'uma nuvem', en: 'a cloud', es: 'una nube' }, options: ['N', 'P', 'T', 'L'] },
+  { letter: 'S', words: { pt: 'sapo', en: 'frog', es: 'sapo' }, emoji: '🐸', alts: { pt: 'um sapo', en: 'a frog', es: 'un sapo' }, options: ['S', 'M', 'T', 'F'] },
+  { letter: 'B', words: { pt: 'bola', en: 'ball', es: 'pelota' }, emoji: '⚽', alts: { pt: 'uma bola', en: 'a ball', es: 'una pelota' }, options: ['B', 'G', 'T', 'P'] },
+  { letter: 'L', words: { pt: 'lua', en: 'moon', es: 'luna' }, emoji: '🌙', alts: { pt: 'a lua', en: 'the moon', es: 'la luna' }, options: ['L', 'F', 'S', 'M'] },
+  { letter: 'C', words: { pt: 'casa', en: 'house', es: 'casa' }, emoji: '🏠', alts: { pt: 'uma casa', en: 'a house', es: 'una casa' }, options: ['C', 'M', 'P', 'H'] },
 ]
+
+const copy = {
+  pt: { adventure: 'A tua próxima aventura', hello: 'Olá, Kenny!', subtitle: 'Vamos continuar a aprender sem complicar.', continue: 'Continuar o ABC', stars: (n: number) => `Já tens ${n} de 15 estrelas`, choose: 'Escolher outra actividade', activities: '4 actividades', abc: 'Letras e sons', vowels: 'Ouve e escolhe', crocodile: 'Quem tem mais?', memory: 'Encontra os pares', start: 'Começar', level: 'nível', days: 'dias seguidos', parents: 'Área dos pais', switch: 'Trocar criança', game: 'Aprende o ABC', question: 'Qual é a primeira letra?', chooseLetter: 'Escolhe uma letra', listen: 'Ouvir a palavra', next: 'Próxima', finish: 'Terminar', settings: 'Definições rápidas', sound: 'Som e voz', animations: 'Animações', close: 'Fechar', exitTitle: 'Sair da actividade?', exitText: 'Voltas ao menu. As estrelas ganhas ficam guardadas.', keep: 'Continuar a jogar', exit: 'Sair', almost: 'Quase!', hint: 'Ouve a palavra outra vez e repara no primeiro som.', good: 'Muito bem!', starts: (word: string, letter: string) => `${word[0].toUpperCase()}${word.slice(1)} começa com a letra ${letter}.`, unavailable: 'Esta actividade ainda não está disponível.', language: 'Idioma', difficulty: 'Dificuldade', easy: 'Fácil', normal: 'Normal', challenge: 'Desafio' },
+  en: { adventure: 'Your next adventure', hello: 'Hello, Kenny!', subtitle: 'Let’s keep learning without making it complicated.', continue: 'Continue ABC', stars: (n: number) => `You have ${n} of 15 stars`, choose: 'Choose another activity', activities: '4 activities', abc: 'Letters and sounds', vowels: 'Listen and choose', crocodile: 'Who has more?', memory: 'Find the pairs', start: 'Start', level: 'level', days: 'days in a row', parents: 'Parents’ area', switch: 'Switch child', game: 'Learn the ABC', question: 'What is the first letter?', chooseLetter: 'Choose a letter', listen: 'Listen to the word', next: 'Next', finish: 'Finish', settings: 'Quick settings', sound: 'Sound and voice', animations: 'Animations', close: 'Close', exitTitle: 'Leave the activity?', exitText: 'You will return to the menu. Earned stars are saved.', keep: 'Keep playing', exit: 'Leave', almost: 'Almost!', hint: 'Listen to the word again and notice its first sound.', good: 'Great job!', starts: (word: string, letter: string) => `${word[0].toUpperCase()}${word.slice(1)} starts with the letter ${letter}.`, unavailable: 'This activity is not available yet.', language: 'Language', difficulty: 'Difficulty', easy: 'Easy', normal: 'Normal', challenge: 'Challenge' },
+  es: { adventure: 'Tu próxima aventura', hello: '¡Hola, Kenny!', subtitle: 'Sigamos aprendiendo sin complicarlo.', continue: 'Continuar el ABC', stars: (n: number) => `Tienes ${n} de 15 estrellas`, choose: 'Elegir otra actividad', activities: '4 actividades', abc: 'Letras y sonidos', vowels: 'Escucha y elige', crocodile: '¿Quién tiene más?', memory: 'Encuentra las parejas', start: 'Empezar', level: 'nivel', days: 'días seguidos', parents: 'Área de padres', switch: 'Cambiar niño', game: 'Aprende el ABC', question: '¿Cuál es la primera letra?', chooseLetter: 'Elige una letra', listen: 'Escuchar la palabra', next: 'Siguiente', finish: 'Terminar', settings: 'Ajustes rápidos', sound: 'Sonido y voz', animations: 'Animaciones', close: 'Cerrar', exitTitle: '¿Salir de la actividad?', exitText: 'Volverás al menú. Las estrellas ganadas se guardan.', keep: 'Seguir jugando', exit: 'Salir', almost: '¡Casi!', hint: 'Escucha la palabra otra vez y fíjate en el primer sonido.', good: '¡Muy bien!', starts: (word: string, letter: string) => `${word[0].toUpperCase()}${word.slice(1)} empieza con la letra ${letter}.`, unavailable: 'Esta actividad todavía no está disponible.', language: 'Idioma', difficulty: 'Dificultad', easy: 'Fácil', normal: 'Normal', challenge: 'Desafío' },
+}
 
 const root = document.querySelector<HTMLDivElement>('#ui')!
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+let locale: Locale = (localStorage.getItem('wykenwi_locale') as Locale) || 'pt'
+let difficulty: Difficulty = (localStorage.getItem('wykenwi_difficulty') as Difficulty) || 'normal'
 let settings: Settings = { sound: true, animations: !reduced }
 let roundIndex = 0
 let stars = Number(localStorage.getItem('wykenwi_stars') || 0)
@@ -21,18 +31,15 @@ let wrong = new Set<string>()
 let lockedUntil = 0
 let settingsOpen = false
 let exitOpen = false
-
-const speak = (text: string) => {
-  if (!settings.sound || !('speechSynthesis' in window)) return
-  window.speechSynthesis.cancel()
-  const utterance = new SpeechSynthesisUtterance(text)
-  utterance.lang = 'pt-PT'
-  utterance.rate = 0.82
-  window.speechSynthesis.speak(utterance)
-}
+const t = () => copy[locale]
+const word = () => rounds[roundIndex].words[locale]
+const speechLocale = () => ({ pt: 'pt-PT', en: 'en-GB', es: 'es-ES' }[locale])
+const difficultyOptions = () => difficulty === 'easy' ? 2 : difficulty === 'challenge' ? 4 : 3
+const shuffled = (items: string[]) => [...items].sort(() => Math.random() - .5)
+const options = () => Array.from(new Set(shuffled(rounds[roundIndex].options).filter(option => option !== rounds[roundIndex].letter).slice(0, difficultyOptions() - 1).concat(rounds[roundIndex].letter))).sort(() => Math.random() - .5)
+const speak = (text: string) => { if (!settings.sound || !('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = speechLocale(); utterance.rate = .82; window.speechSynthesis.speak(utterance) }
 const vibrate = (pattern: number | number[]) => navigator.vibrate?.(pattern)
 const esc = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!))
-const current = () => rounds[roundIndex]
 
 function render(): void {
   const game = location.hash === '#jogo'
@@ -40,54 +47,19 @@ function render(): void {
   if (settingsOpen) root.insertAdjacentHTML('beforeend', renderSettings())
   if (exitOpen) root.insertAdjacentHTML('beforeend', renderExit())
   bind()
-  if (game && !feedback) window.setTimeout(() => speak(`${current().word}. Qual é a primeira letra?`), 100)
+  if (game && !feedback) window.setTimeout(() => speak(`${word()}. ${t().question}`), 100)
 }
-
 function renderHome(): string {
-  return `<main class="view home" aria-labelledby="home-title">
-    <header class="topbar"><div class="profile"><div class="avatar" aria-hidden="true">🐣</div><div><strong>Kenny</strong><small>4–6 anos · Perfil infantil</small></div></div><button class="icon-btn" data-action="settings" aria-label="Abrir definições de som e animação">⚙️</button></header>
-    <section class="hero"><div class="eyebrow">A tua próxima aventura</div><h1 id="home-title" tabindex="-1">Olá, Kenny!</h1><p>Vamos continuar a aprender sem complicar.</p><div class="continue-card"><div class="activity-icon">🔤</div><div><h2>Continuar o ABC</h2><p>Já tens ${Math.min(stars, 15)} de 15 estrelas</p></div><button class="primary" data-action="start">Continuar</button></div></section>
-    <div class="section-head"><h2>Escolher outra actividade</h2><span>4 actividades</span></div>
-    <ul class="activities"><li><button class="activity" data-action="start"><span class="activity-icon">🔤</span><span><strong>ABC</strong><small>Letras e sons · ${Math.min(stars, 15)}/15 estrelas</small></span><span class="arrow">›</span></button></li><li><button class="activity" data-action="soon"><span class="activity-icon">🔵</span><span><strong>Vogais</strong><small>Ouve e escolhe · Começar</small></span><span class="arrow">›</span></button></li><li><button class="activity" data-action="soon"><span class="activity-icon">🐊</span><span><strong>Jacaré Guloso</strong><small>Quem tem mais? · Começar</small></span><span class="arrow">›</span></button></li><li><button class="activity" data-action="soon"><span class="activity-icon">🧠</span><span><strong>Memória</strong><small>Encontra os pares · Começar</small></span><span class="arrow">›</span></button></li></ul>
-    <div class="summary"><div class="stat"><strong>⭐ ${stars}</strong><small>estrelas</small></div><div class="stat"><strong>🏅 1</strong><small>nível</small></div><div class="stat"><strong>🔥 1</strong><small>dias seguidos</small></div></div>
-    <div class="footer-actions"><button class="secondary" data-action="adult">🔐 Área dos pais</button><button class="secondary" data-action="adult">↩ Trocar criança</button></div>
-    <p id="toast" class="toast" role="status" aria-live="polite"></p>
-  </main>`
+  return `<main class="view home" aria-labelledby="home-title"><header class="topbar"><div class="profile"><div class="avatar" aria-hidden="true">🐣</div><div><strong>Kenny</strong><small>4–6 anos · Perfil infantil</small></div></div><button class="icon-btn" data-action="settings" aria-label="${t().settings}">⚙️</button></header><section class="hero"><div class="eyebrow">${t().adventure}</div><h1 id="home-title" tabindex="-1">${t().hello}</h1><p>${t().subtitle}</p><div class="preferences"><label>${t().language}<select id="language-select"><option value="pt" ${locale === 'pt' ? 'selected' : ''}>Português</option><option value="en" ${locale === 'en' ? 'selected' : ''}>English</option><option value="es" ${locale === 'es' ? 'selected' : ''}>Español</option></select></label><label>${t().difficulty}<select id="difficulty-select"><option value="easy" ${difficulty === 'easy' ? 'selected' : ''}>${t().easy}</option><option value="normal" ${difficulty === 'normal' ? 'selected' : ''}>${t().normal}</option><option value="challenge" ${difficulty === 'challenge' ? 'selected' : ''}>${t().challenge}</option></select></label></div><div class="continue-card"><div class="activity-icon">🔤</div><div><h2>${t().continue}</h2><p>${t().stars(Math.min(stars, 15))}</p></div><button class="primary" data-action="start">${t().start}</button></div></section><div class="section-head"><h2>${t().choose}</h2><span>${t().activities}</span></div><ul class="activities"><li><button class="activity" data-action="start"><span class="activity-icon">🔤</span><span><strong>ABC</strong><small>${t().abc} · ${Math.min(stars, 15)}/15 ⭐</small></span><span class="arrow">›</span></button></li><li><button class="activity" data-action="soon"><span class="activity-icon">🔵</span><span><strong>Vogais</strong><small>${t().vowels} · ${t().start}</small></span><span class="arrow">›</span></button></li><li><button class="activity" data-action="soon"><span class="activity-icon">🐊</span><span><strong>Jacaré Guloso</strong><small>${t().crocodile} · ${t().start}</small></span><span class="arrow">›</span></button></li><li><button class="activity" data-action="soon"><span class="activity-icon">🧠</span><span><strong>Memória</strong><small>${t().memory} · ${t().start}</small></span><span class="arrow">›</span></button></li></ul><div class="summary"><div class="stat"><strong>⭐ ${stars}</strong><small>estrelas</small></div><div class="stat"><strong>🏅 1</strong><small>${t().level}</small></div><div class="stat"><strong>🔥 1</strong><small>${t().days}</small></div></div><div class="footer-actions"><button class="secondary" data-action="adult">🔐 ${t().parents}</button><button class="secondary" data-action="adult">↩ ${t().switch}</button></div><p id="toast" class="toast" role="status" aria-live="polite"></p></main>`
 }
-
 function renderGame(): string {
-  const item = current()
-  return `<main class="view game-view ${settings.animations ? '' : 'reduced-motion'}" aria-labelledby="game-title"><div class="game-top"><button class="icon-btn" data-action="exit" aria-label="Sair da actividade">←</button><div class="game-title"><h1 id="game-title" tabindex="-1">Aprende o ABC</h1><div class="dots" aria-label="Ronda ${roundIndex + 1} de ${rounds.length}" role="img">${rounds.map((_, i) => `<i class="${i < roundIndex || (feedback?.kind === 'good' && i === roundIndex) ? 'done' : i === roundIndex ? 'now' : ''}"></i>`).join('')}</div></div></div><div class="stage"><div class="slot">${feedback ? `<div class="feedback ${feedback.kind}"><span class="feedback-icon">${feedback.kind === 'good' ? '🌟' : '💡'}</span><div><strong>${feedback.title}</strong><p>${feedback.text}</p></div>${feedback.kind === 'good' ? `<button class="next" data-action="next">${roundIndex === rounds.length - 1 ? 'Terminar' : 'Próxima'}</button>` : ''}</div>` : '<p class="instruction">Qual é a primeira letra?</p>'}<p class="sr-only" role="status" aria-live="polite">${feedback ? `${feedback.title} ${feedback.text}` : ''}</p></div><button class="picture-card" data-action="listen" aria-label="Ouvir a palavra. Imagem de ${esc(item.alt)}"><span class="picture">${item.emoji}</span><span class="badge">🔊</span></button></div><div class="answers" role="group" aria-label="Escolhe uma letra">${item.options.map(option => `<button class="answer ${feedback?.kind === 'good' && option === item.letter ? 'correct' : wrong.has(option) ? 'wrong' : ''}" data-answer="${option}" ${wrong.has(option) || feedback?.kind === 'good' ? 'disabled' : ''}>${option} ${option.toLowerCase()}</button>`).join('')}</div></main>`
+  const item = rounds[roundIndex]
+  const answerOptions = options()
+  return `<main class="view game-view ${settings.animations ? '' : 'reduced-motion'}" aria-labelledby="game-title"><div class="game-top"><button class="icon-btn" data-action="exit" aria-label="${t().exit}">←</button><div class="game-title"><h1 id="game-title" tabindex="-1">${t().game}</h1><div class="dots" aria-label="${roundIndex + 1} / ${rounds.length}" role="img">${rounds.map((_, i) => `<i class="${i < roundIndex || (feedback?.kind === 'good' && i === roundIndex) ? 'done' : i === roundIndex ? 'now' : ''}"></i>`).join('')}</div></div></div><div class="stage"><div class="slot">${feedback ? `<div class="feedback ${feedback.kind}"><span class="feedback-icon">${feedback.kind === 'good' ? '🌟' : '💡'}</span><div><strong>${feedback.title}</strong><p>${feedback.text}</p></div>${feedback.kind === 'good' ? `<button class="next" data-action="next">${roundIndex === rounds.length - 1 ? t().finish : t().next}</button>` : ''}</div>` : `<p class="instruction">${t().question}</p>`}<p class="sr-only" role="status" aria-live="polite">${feedback ? `${feedback.title} ${feedback.text}` : ''}</p></div><button class="picture-card" data-action="listen" aria-label="${t().listen}. ${esc(item.alts[locale])}"><span class="picture">${item.emoji}</span><span class="badge">🔊</span></button></div><div class="answers" role="group" aria-label="${t().chooseLetter}">${answerOptions.map(option => `<button class="answer ${feedback?.kind === 'good' && option === item.letter ? 'correct' : wrong.has(option) ? 'wrong' : ''}" data-answer="${option}" ${wrong.has(option) || feedback?.kind === 'good' ? 'disabled' : ''}>${option} ${option.toLowerCase()}</button>`).join('')}</div></main>`
 }
-
-function renderSettings(): string { return `<dialog open class="sheet"><h2>Definições rápidas</h2><div class="setting"><span>Som e voz</span><button class="toggle ${settings.sound ? 'on' : ''}" data-action="sound" aria-pressed="${settings.sound}"><span></span></button></div><div class="setting"><span>Animações</span><button class="toggle ${settings.animations ? 'on' : ''}" data-action="animations" aria-pressed="${settings.animations}"><span></span></button></div><button class="secondary wide" data-action="close-settings">Fechar</button></dialog>` }
-function renderExit(): string { return `<dialog open class="sheet"><h2>Sair da actividade?</h2><p>Voltas ao menu. As estrelas ganhas ficam guardadas.</p><div class="row"><button class="secondary" data-action="close-exit">Continuar a jogar</button><button class="solid" data-action="confirm-exit">Sair</button></div></dialog>` }
-
-function bind(): void {
-  root.querySelectorAll<HTMLElement>('[data-action]').forEach(element => element.addEventListener('click', () => action(element.dataset.action!)))
-  root.querySelectorAll<HTMLButtonElement>('[data-answer]').forEach(button => button.addEventListener('click', () => answer(button.dataset.answer!)))
-}
-function action(name: string): void {
-  if (name === 'start') { roundIndex = 0; feedback = null; wrong.clear(); location.hash = 'jogo'; return }
-  if (name === 'settings') { settingsOpen = true; render(); return }
-  if (name === 'close-settings') { settingsOpen = false; render(); return }
-  if (name === 'sound') { settings.sound = !settings.sound; render(); return }
-  if (name === 'animations') { settings.animations = !settings.animations; render(); return }
-  if (name === 'soon') { const toast = document.querySelector('#toast'); if (toast) toast.textContent = 'Esta actividade ainda não está disponível.'; return }
-  if (name === 'listen') { speak(current().word); return }
-  if (name === 'exit') { exitOpen = true; render(); return }
-  if (name === 'close-exit') { exitOpen = false; render(); return }
-  if (name === 'confirm-exit') { exitOpen = false; feedback = null; location.hash = 'inicio'; return }
-  if (name === 'next') { if (roundIndex === rounds.length - 1) { location.hash = 'inicio'; feedback = null; return } roundIndex++; feedback = null; wrong.clear(); render() }
-}
-function answer(letter: string): void {
-  if (Date.now() < lockedUntil || feedback?.kind === 'good' || wrong.has(letter)) return
-  lockedUntil = Date.now() + 500
-  const item = current()
-  if (letter !== item.letter) { wrong.add(letter); feedback = { kind: 'bad', title: 'Quase!', text: 'Ouve a palavra outra vez e repara no primeiro som.' }; vibrate([30, 50, 30]); speak(feedback.text); render(); return }
-  stars = Math.min(15, stars + 1); localStorage.setItem('wykenwi_stars', String(stars)); feedback = { kind: 'good', title: 'Muito bem!', text: `${item.word[0].toUpperCase()}${item.word.slice(1)} começa com a letra ${item.letter}.` }; vibrate(40); speak(feedback.text); render()
-}
-window.addEventListener('hashchange', () => { settingsOpen = false; exitOpen = false; render() })
-window.addEventListener('popstate', () => render())
-if (!location.hash) location.hash = 'inicio'
-render()
+function renderSettings(): string { return `<dialog open class="sheet"><h2>${t().settings}</h2><div class="setting"><span>${t().sound}</span><button class="toggle ${settings.sound ? 'on' : ''}" data-action="sound" aria-pressed="${settings.sound}"><span></span></button></div><div class="setting"><span>${t().animations}</span><button class="toggle ${settings.animations ? 'on' : ''}" data-action="animations" aria-pressed="${settings.animations}"><span></span></button></div><button class="secondary wide" data-action="close-settings">${t().close}</button></dialog>` }
+function renderExit(): string { return `<dialog open class="sheet"><h2>${t().exitTitle}</h2><p>${t().exitText}</p><div class="row"><button class="secondary" data-action="close-exit">${t().keep}</button><button class="solid" data-action="confirm-exit">${t().exit}</button></div></dialog>` }
+function bind(): void { root.querySelectorAll<HTMLElement>('[data-action]').forEach(element => element.addEventListener('click', () => action(element.dataset.action!))); root.querySelectorAll<HTMLButtonElement>('[data-answer]').forEach(button => button.addEventListener('click', () => answer(button.dataset.answer!))); document.querySelector<HTMLSelectElement>('#language-select')?.addEventListener('change', event => { locale = (event.target as HTMLSelectElement).value as Locale; localStorage.setItem('wykenwi_locale', locale); render() }); document.querySelector<HTMLSelectElement>('#difficulty-select')?.addEventListener('change', event => { difficulty = (event.target as HTMLSelectElement).value as Difficulty; localStorage.setItem('wykenwi_difficulty', difficulty); render() }) }
+function action(name: string): void { if (name === 'start') { roundIndex = 0; feedback = null; wrong.clear(); location.hash = 'jogo'; return } if (name === 'settings') { settingsOpen = true; render(); return } if (name === 'close-settings') { settingsOpen = false; render(); return } if (name === 'sound') { settings.sound = !settings.sound; render(); return } if (name === 'animations') { settings.animations = !settings.animations; render(); return } if (name === 'soon' || name === 'adult') { const toast = document.querySelector('#toast'); if (toast) toast.textContent = name === 'soon' ? t().unavailable : t().parents; return } if (name === 'listen') { speak(word()); return } if (name === 'exit') { exitOpen = true; render(); return } if (name === 'close-exit') { exitOpen = false; render(); return } if (name === 'confirm-exit') { exitOpen = false; feedback = null; location.hash = 'inicio'; return } if (name === 'next') { if (roundIndex === rounds.length - 1) { location.hash = 'inicio'; feedback = null; return } roundIndex++; feedback = null; wrong.clear(); render() } }
+function answer(letter: string): void { if (Date.now() < lockedUntil || feedback?.kind === 'good' || wrong.has(letter)) return; lockedUntil = Date.now() + 500; const item = rounds[roundIndex]; if (letter !== item.letter) { wrong.add(letter); feedback = { kind: 'bad', title: t().almost, text: t().hint }; vibrate([30, 50, 30]); speak(feedback.text); render(); return } stars = Math.min(15, stars + 1); localStorage.setItem('wykenwi_stars', String(stars)); feedback = { kind: 'good', title: t().good, text: t().starts(word(), item.letter) }; vibrate(40); speak(feedback.text); render() }
+window.addEventListener('hashchange', () => { settingsOpen = false; exitOpen = false; render() }); window.addEventListener('popstate', () => render()); if (!location.hash) location.hash = 'inicio'; render()
