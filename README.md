@@ -31,3 +31,5 @@ O smoke test inicia o build de produção em Chromium, usa um viewport de 360 px
 ## Publicação
 
 O jogo publicado está em [naldochemane-lang.github.io/Wykenwi-Chemane](https://naldochemane-lang.github.io/Wykenwi-Chemane/). O workflow de GitHub Pages constrói a aplicação com o base path `/Wykenwi-Chemane/` e publica a pasta `dist` após cada alteração em `main`.
+
+O projecto é instalável como PWA em HTTPS. O manifesto define o nome, ícones, orientação vertical e modo standalone; o service worker mantém o shell da aplicação disponível offline depois da primeira visita.

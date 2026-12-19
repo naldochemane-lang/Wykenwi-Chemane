@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#fffaf5" />
     <meta name="description" content="Jogo educativo infantil para aprender o ABC em português europeu." />
     <title>Wykenwi Chemane — Aprender o ABC</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/png" href="./favicon.png" />
     <link rel="preload" href="./fonts/ManusCC0-Bold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="./fonts/ManusCC0-Regular.ttf" as="font" type="font/ttf" crossorigin />
@@ -14,5 +15,10 @@
     <canvas id="game"></canvas>
     <div id="ui"></div>
     <script type="module" src="/src/main.ts"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', { scope: './' }))
+      }
+    </script>
   </body>
 </html>
